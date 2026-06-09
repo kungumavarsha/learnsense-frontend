@@ -30,7 +30,7 @@ const Progress = () => {
 
   const fetchUser = async (userId) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/auth/profile/${userId}`);
+      const res = await axios.get(`https://learnsense-backend.onrender.com/api/auth/profile/${userId}`);
       setUser(res.data);
       const currentLocal = JSON.parse(localStorage.getItem('user'));
       localStorage.setItem('user', JSON.stringify({ ...currentLocal, ...res.data, id: res.data._id }));
@@ -41,7 +41,7 @@ const Progress = () => {
 
   const fetchHistory = async (userId) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/quiz/history/${userId}`);
+      const res = await axios.get(`https://learnsense-backend.onrender.com/api/quiz/history/${userId}`);
       setHistory(res.data);
     } catch (err) {
       console.error("Error fetching history:", err);

@@ -271,7 +271,7 @@ const Quiz = () => {
     const user = JSON.parse(localStorage.getItem('user'));
 
     try {
-      const response = await axios.post('http://localhost:5000/api/quiz/submit', {
+      const response = await axios.post('https://learnsense-backend.onrender.com/api/quiz/submit', {
         userId: user?.id || 'guest',
         score,
         totalQuestions: QUESTIONS.length,

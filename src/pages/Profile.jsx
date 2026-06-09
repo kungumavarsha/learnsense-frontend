@@ -33,7 +33,7 @@ const Profile = () => {
 
   const handleUpdate = async () => {
     try {
-      const res = await axios.put(`http://localhost:5000/api/auth/update/${user.id || user._id}`, formData);
+      const res = await axios.put(`https://learnsense-backend.onrender.com/api/auth/update/${user.id || user._id}`, formData);
       const updatedUser = { ...user, ...res.data, id: res.data._id || user.id };
       setUser(updatedUser);
       localStorage.setItem('user', JSON.stringify(updatedUser));

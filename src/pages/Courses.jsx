@@ -30,7 +30,7 @@ const Courses = () => {
 
   const fetchProgress = async (userId) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/auth/profile/${userId}`);
+      const res = await axios.get(`https://learnsense-backend.onrender.com/api/auth/profile/${userId}`);
       if (res.data.progress) {
         setCourseProgress(res.data.progress);
         const currentLocal = JSON.parse(localStorage.getItem('user'));
